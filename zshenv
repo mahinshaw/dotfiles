@@ -136,6 +136,9 @@ export PATH="$HOME/.modular/pkg/packages.modular.com_mojo/bin:$PATH"
 #dotnet
 export PATH="$HOME/.dotnet/tools:$PATH"
 
+# rex - REX_BIN_DIR is set only inside Rex terminals
+[[ -n "$REX_BIN_DIR" ]] && export PATH="$PATH:$REX_BIN_DIR"
+
 # azure dev cli
 # no thanks on telemetry
 export AZURE_DEV_COLLECT_TELEMETRY=no

@@ -73,6 +73,15 @@ if (( $+commands[mise] )); then
   _zsh_cached_init mise-activate $_ZSH_INIT_CACHE_AGE mise activate zsh
 fi
 
+# The cached `mise activate` script hard-codes the PATH of the shell that
+# generated it, so every interactive shell resets PATH to that snapshot and
+# later zshenv PATH changes (e.g. Rex's REX_BIN_DIR) go missing. Clearing it
+# makes the next shell regenerate it from the current PATH.
+mise-cache-clear() {
+  command rm -f "${XDG_CACHE_HOME:-$HOME/.cache}/zsh-init/mise-activate.zsh"
+  print "mise activate cache cleared; open a new shell (or run: exec zsh) to rebuild it."
+}
+
 # init tv
 if (( $+commands[tv] )); then
   _zsh_cached_init tv-init $_ZSH_INIT_CACHE_AGE tv init zsh

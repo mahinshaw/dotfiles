@@ -1,0 +1,37 @@
+-- Migrated from ~/.config/kitty/kitty.conf and ~/.tmux.conf; ctrl+a is the prefix in both.
+
+rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })
+
+-- kitty
+rex.bind("ctrl+a>v", "pane.split", { direction = "right" })
+rex.bind("ctrl+a>s", "pane.split", { direction = "down" })
+rex.bind("ctrl+a>c", "client.tab.new")
+rex.bind("ctrl+a>n", "client.tab.next")
+rex.bind("ctrl+a>p", "client.tab.previous")
+rex.bind("ctrl+a>1", "client.tab.goto", { index = 1 })
+rex.bind("ctrl+a>2", "client.tab.goto", { index = 2 })
+rex.bind("ctrl+a>3", "client.tab.goto", { index = 3 })
+rex.bind("ctrl+a>4", "client.tab.goto", { index = 4 })
+rex.bind("ctrl+a>5", "client.tab.goto", { index = 5 })
+rex.bind("ctrl+a>6", "client.tab.goto", { index = 6 })
+rex.bind("ctrl+a>7", "client.tab.goto", { index = 7 })
+rex.bind("ctrl+a>8", "client.tab.goto", { index = 8 })
+rex.bind("ctrl+a>9", "client.tab.goto", { index = 9 })
+rex.bind("ctrl+a>r", "client.config.reload")
+rex.bind("ctrl+h", "pane.focus", { direction = "left" })
+rex.bind("ctrl+j", "pane.focus", { direction = "down" })
+rex.bind("ctrl+k", "pane.focus", { direction = "up" })
+rex.bind("ctrl+l", "pane.focus", { direction = "right" })
+rex.bind("alt+h", "pane.resize", { direction = "left" })
+rex.bind("alt+j", "pane.resize", { direction = "down" })
+rex.bind("alt+k", "pane.resize", { direction = "up" })
+rex.bind("alt+l", "pane.resize", { direction = "right" })
+
+-- tmux
+rex.bind("ctrl+a>ctrl+v", "pane.split", { direction = "right" })
+rex.bind("ctrl+a>ctrl+s", "pane.split", { direction = "down" })
+rex.bind("ctrl+a>shift+j", "pane.resize", { direction = "down" })
+rex.bind("ctrl+a>shift+k", "pane.resize", { direction = "up" })
+rex.bind("ctrl+a>shift+h", "pane.resize", { direction = "left" })
+rex.bind("ctrl+a>shift+l", "pane.resize", { direction = "right" })
+rex.bind("ctrl+a>l", "pane.send_key", { key = "ctrl+l" })
