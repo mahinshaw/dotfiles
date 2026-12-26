@@ -42,7 +42,14 @@ _zsh_cache_file() {
   [[ -n "$bin_path" ]] && zstat -A bin_mtime +mtime "$bin_path" 2>/dev/null
 
   if (( mtime == 0 || bin_mtime > mtime || EPOCHSECONDS - mtime > max_age )); then
-    "$@" >| "$cache_file" 2>/dev/null
+    # write to a private temp file and rename it into place: shells starting at
+    # the same time would otherwise interleave writes and corrupt the cache.
+    local tmp_file="$cache_file.$$.$RANDOM"
+    if "$@" >| "$tmp_file" 2>/dev/null && [[ -s "$tmp_file" ]]; then
+      command mv -f "$tmp_file" "$cache_file"
+    else
+      command rm -f "$tmp_file"
+    fi
   fi
 
   [[ -s "$cache_file" ]] || return 1
